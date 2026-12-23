@@ -13,6 +13,12 @@ type ErrorResponse struct {
 }
 
 func JSON(v interface{}) {
+	if Format == "text" {
+		if text, ok := Text(v); ok {
+			fmt.Print(text)
+			return
+		}
+	}
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	if err := enc.Encode(v); err != nil {

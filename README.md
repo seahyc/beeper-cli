@@ -6,6 +6,15 @@ CLI for the local [Beeper Desktop](https://www.beeper.com/) HTTP API.
 
 It talks to the Beeper Desktop app running on your machine. It is not a hosted service and does not work unless Beeper Desktop is running locally.
 
+## Compact reads and previews
+
+```bash
+beeper msg list <chatID> --limit 20 --format text   # one line per message
+beeper msg search "word" --format text
+beeper chat search "name" --format text
+beeper msg send <chatID> --text "..." --dry-run      # shows chat, account and content; sends nothing
+```
+
 ## What It Can Do
 
 - Authenticate against Beeper Desktop via OAuth

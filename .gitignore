@@ -2,3 +2,5 @@
 *.exe
 .env
 .DS_Store
+.worktrees/
+beeper-linux

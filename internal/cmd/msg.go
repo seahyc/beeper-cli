@@ -93,12 +93,37 @@ var msgListCmd = &cobra.Command{
 		if len(params) > 0 {
 			path += "?" + params.Encode()
 		}
-		var result interface{}
+		var result map[string]interface{}
 		if err := client.Get(path, &result); err != nil {
 			output.Fatal("API_ERROR", err)
 		}
+		if limit, _ := cmd.Flags().GetInt("limit"); limit > 0 {
+			if direction, _ := cmd.Flags().GetString("direction"); direction != "after" {
+				trimMessages(result, limit)
+			}
+		}
 		output.JSON(result)
 	},
+}
+
+// trimMessages applies --limit, which the Desktop API ignores for message
+// lists. Items arrive newest first, so the cursor moves to the oldest one kept.
+func trimMessages(page map[string]interface{}, limit int) {
+	items, ok := page["items"].([]interface{})
+	if !ok || len(items) <= limit {
+		return
+	}
+	last, ok := items[limit-1].(map[string]interface{})
+	if !ok {
+		return
+	}
+	cursor, ok := last["sortKey"].(string)
+	if !ok || cursor == "" {
+		return
+	}
+	page["items"] = items[:limit]
+	page["hasMore"] = true
+	page["oldestCursor"] = cursor
 }
 
 var msgSendCmd = &cobra.Command{
@@ -111,6 +136,15 @@ var msgSendCmd = &cobra.Command{
 		filePath, _ := cmd.Flags().GetString("file")
 		replyTo, _ := cmd.Flags().GetString("reply-to")
 		disappearAfter, _ := cmd.Flags().GetString("disappear-after")
+
+		if dry, _ := cmd.Flags().GetBool("dry-run"); dry {
+			preview, err := sendPreview(client, getBaseURL(), args[0], text, filePath, replyTo, disappearAfter)
+			if err != nil {
+				output.Fatal("DRY_RUN_ERROR", err)
+			}
+			output.JSON(preview)
+			return
+		}
 
 		body := map[string]interface{}{}
 		if text != "" {
@@ -579,6 +613,7 @@ func init() {
 	msgListCmd.Flags().String("direction", "", "Pagination direction (before|after)")
 
 	msgSendCmd.Flags().String("text", "", "Message text")
+	msgSendCmd.Flags().Bool("dry-run", false, "Show the chat, account and content, then stop without sending")
 	msgSendCmd.Flags().String("file", "", "File path to upload and attach")
 	msgSendCmd.Flags().String("reply-to", "", "Message ID to reply to")
 	msgSendCmd.Flags().String("attach-type", "", "Attachment type override")
