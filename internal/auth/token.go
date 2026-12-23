@@ -23,6 +23,10 @@ var (
 )
 
 func tokenFilePath() string {
+	// BEEPER_TOKEN_FILE lets a wrapper keep one token per Beeper target (for example a Mac and a local server).
+	if p := os.Getenv("BEEPER_TOKEN_FILE"); p != "" {
+		return p
+	}
 	home, _ := os.UserHomeDir()
 	return filepath.Join(home, ".beeper", "token.json")
 }
