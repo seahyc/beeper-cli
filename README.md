@@ -62,7 +62,7 @@ Authentication is local and automatic:
 ### Build
 
 ```bash
-git clone git@github.com:seahyc/beeper-cli.git
+git clone https://github.com/seahyc/beeper-cli.git
 cd beeper-cli
 make build
 ```
@@ -77,9 +77,11 @@ make install
 
 ## Requirements
 
+- Go 1.23.2 or newer, `make` and a C compiler (SQLite is linked through cgo), to build it
 - Beeper Desktop must be running
 - You must already be logged into Beeper Desktop
 - At least one messaging account should be connected in Beeper
+- Encrypted-media lookup reads Beeper's local index at its macOS path, so that one step works on macOS only
 
 ## Quick Start
 
@@ -330,3 +332,7 @@ Clean local binary:
 ```bash
 make clean
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

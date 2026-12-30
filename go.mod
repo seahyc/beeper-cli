@@ -1,4 +1,4 @@
-module github.com/yjwong/beeper-cli
+module github.com/seahyc/beeper-cli
 
 go 1.23.2
 

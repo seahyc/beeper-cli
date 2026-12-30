@@ -10,8 +10,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/spf13/cobra"
-	"github.com/yjwong/beeper-cli/internal/api"
-	"github.com/yjwong/beeper-cli/internal/output"
+	"github.com/seahyc/beeper-cli/internal/api"
+	"github.com/seahyc/beeper-cli/internal/output"
 )
 
 var apiCmd = &cobra.Command{

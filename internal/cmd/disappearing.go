@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yjwong/beeper-cli/internal/api"
+	"github.com/seahyc/beeper-cli/internal/api"
 )
 
 type validationError struct {

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/yjwong/beeper-cli/internal/api"
+	"github.com/seahyc/beeper-cli/internal/api"
 )
 
 // sendPreview describes what `msg send` would do. It only reads.
