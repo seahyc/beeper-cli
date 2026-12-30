@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yjwong/beeper-cli/internal/auth"
+	"github.com/seahyc/beeper-cli/internal/auth"
 )
 
 type Client struct {

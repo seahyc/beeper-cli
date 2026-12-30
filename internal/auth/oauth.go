@@ -16,7 +16,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/yjwong/beeper-cli/internal/output"
+	"github.com/seahyc/beeper-cli/internal/output"
 )
 
 type serverInfo struct {
